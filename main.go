@@ -14,15 +14,7 @@ import (
 	"gotask/routes"
 )
 
-// @title GoTask API
-// @version 1.0
-// @description Task manager REST API built with Gin, GORM, MySQL, and JWT authentication.
-// @BasePath /api/v1
-// @schemes http
-// @securityDefinitions.apikey BearerAuth
-// @in header
-// @name Authorization
-// @description Enter your JWT token as: Bearer <token>
+
 func main() {
 	if err := godotenv.Load(); err != nil && !os.IsNotExist(err) {
 		log.Printf("warning: could not load .env: %v", err)
@@ -38,7 +30,7 @@ func main() {
 	r := gin.New()
 	r.Use(middleware.Logger())
 	r.Use(gin.Recovery())
-	r.Use(middleware.NewRateLimiter(10, 20).Middleware())
+
 
 	routes.SetupRoutes(r)
 
