@@ -41,6 +41,8 @@ The server starts on `http://localhost:8080` by default.
 
 On startup the app runs `CREATE DATABASE IF NOT EXISTS` for `DB_NAME`, then connects and migrates the tables.
 
+Swagger UI is available at `http://localhost:8080/swagger/index.html`.
+
 ## API
 
 ### Public
@@ -49,6 +51,7 @@ On startup the app runs `CREATE DATABASE IF NOT EXISTS` for `DB_NAME`, then conn
 - `POST /api/v1/auth/login`
 - `POST /api/v1/auth/refresh`
 - `GET /ping`
+- `GET /swagger/index.html`
 
 ### Protected
 
@@ -66,3 +69,4 @@ Send `Authorization: Bearer <token>`.
 - `due_date` expects an RFC3339 timestamp, for example `2026-05-20T09:00:00Z`.
 - `status` must be one of `pending`, `in_progress`, or `done`.
 - Task listing supports `?status=pending&page=1&limit=10`.
+- Regenerate Swagger docs with `go run github.com/swaggo/swag/cmd/swag@latest init -g main.go -o docs`.

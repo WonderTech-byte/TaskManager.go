@@ -15,6 +15,7 @@ import (
 	"gotask/models"
 )
 
+
 func GetTasks(c *gin.Context) {
 	user := currentUser(c)
 	status := models.Status(c.Query("status"))
@@ -50,6 +51,7 @@ func GetTasks(c *gin.Context) {
 	})
 }
 
+
 func CreateTask(c *gin.Context) {
 	user := currentUser(c)
 
@@ -80,6 +82,7 @@ func CreateTask(c *gin.Context) {
 
 	c.JSON(http.StatusCreated, gin.H{"data": task})
 }
+
 
 func GetTask(c *gin.Context) {
 	user := currentUser(c)
@@ -140,6 +143,7 @@ func UpdateTask(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"data": task})
 }
+
 
 func PatchTask(c *gin.Context) {
 	user := currentUser(c)
@@ -230,6 +234,7 @@ func PatchTask(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"data": task})
 }
+
 
 func DeleteTask(c *gin.Context) {
 	user := currentUser(c)

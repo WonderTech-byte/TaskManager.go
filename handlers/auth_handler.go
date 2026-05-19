@@ -15,6 +15,7 @@ import (
 	"gotask/models"
 )
 
+
 func RegisterUser(c *gin.Context) {
 	var input models.RegisterInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -60,6 +61,7 @@ func RegisterUser(c *gin.Context) {
 	})
 }
 
+
 func LoginUser(c *gin.Context) {
 	var input models.LoginInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -98,6 +100,7 @@ func LoginUser(c *gin.Context) {
 		},
 	})
 }
+
 
 func RefreshToken(c *gin.Context) {
 	tokenStr := strings.TrimSpace(c.GetHeader("Authorization"))
